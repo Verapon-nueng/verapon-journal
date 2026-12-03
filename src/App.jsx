@@ -1,11 +1,17 @@
-import NavBar from '@/components/NavBar'
-import HeroSection from '@/components/HeroSection'
+import ArticleSection from '@/components/ArticleSection'
+import { Footer } from '@/components/Footer'
+import { HeroSection } from '@/components/HeroSection'
+import { NavBar } from '@/components/NavBar'
 
 function App() {
   return (
-    <div className="min-h-svh bg-stone-50">
+    <div className="flex min-h-svh flex-col bg-stone-50">
       <NavBar />
-      <HeroSection />
+      <main className="flex-1">
+        <HeroSection />
+        <ArticleSection />
+      </main>
+      <Footer />
     </div>
   )
 }

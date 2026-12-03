@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button'
 
-function NavBar() {
+export function NavBar() {
   return (
     <nav className="flex items-center justify-between border-b border-stone-200 px-6 py-4 md:px-30">
       <a href="/" className="text-2xl font-bold text-stone-800">
@@ -16,5 +16,3 @@ function NavBar() {
     </nav>
   )
 }
-
-export default NavBar
