@@ -1,3 +1,4 @@
+import ArticleSection from '@/components/ArticleSection'
 import { Footer } from '@/components/Footer'
 import { HeroSection } from '@/components/HeroSection'
 import { NavBar } from '@/components/NavBar'
@@ -8,6 +9,7 @@ function App() {
       <NavBar />
       <main className="flex-1">
         <HeroSection />
+        <ArticleSection />
       </main>
       <Footer />
     </div>
