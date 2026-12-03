@@ -1,6 +1,6 @@
 import authorImage from '@/assets/author.jpg'
 
-function HeroSection() {
+export function HeroSection() {
   return (
     <section className="mx-auto flex max-w-7xl flex-col items-center gap-10 px-6 py-10 md:flex-row md:gap-14 md:px-30 md:py-15">
       {/* ซ้าย: หัวข้อหลัก */}
@@ -40,5 +40,3 @@ function HeroSection() {
     </section>
   )
 }
-
-export default HeroSection
