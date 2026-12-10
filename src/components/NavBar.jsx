@@ -1,4 +1,11 @@
+import { Menu } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 
 export function NavBar() {
   return (
@@ -7,12 +14,30 @@ export function NavBar() {
         hh<span className="text-emerald-600">.</span>
       </a>
 
-      <div className="flex gap-2">
+      <div className="hidden gap-2 sm:flex">
         <Button variant="outline" className="h-12 rounded-full px-10">
           Log in
         </Button>
         <Button className="h-12 rounded-full px-10">Sign up</Button>
       </div>
+
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon" aria-label="Open menu" className="sm:hidden">
+            <Menu className="size-6" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="flex w-[calc(100vw-3rem)] flex-col gap-3 p-4">
+          <DropdownMenuItem asChild>
+            <Button variant="outline" className="h-12 w-full justify-center rounded-full">
+              Log in
+            </Button>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <Button className="h-12 w-full justify-center rounded-full">Sign up</Button>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
     </nav>
   )
 }
