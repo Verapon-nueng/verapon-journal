@@ -1,6 +1,5 @@
 import { Chrome, Github, Linkedin } from 'lucide-react'
 
-// TODO: เปลี่ยน href เป็นลิงก์โปรไฟล์จริง
 const socialLinks = [
   { name: 'LinkedIn', href: 'https://www.linkedin.com', Icon: Linkedin },
   { name: 'GitHub', href: 'https://github.com', Icon: Github },
