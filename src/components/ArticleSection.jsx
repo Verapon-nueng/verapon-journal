@@ -1,4 +1,5 @@
 import { Search } from 'lucide-react'
+import { BlogCard } from '@/components/BlogCard'
 import { Input } from '@/components/ui/input'
 import {
   Select,
@@ -7,6 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { blogPosts } from '@/data/blogPosts'
 
 const categories = ['Highlight', 'Cat', 'Inspiration', 'General']
 
@@ -64,6 +66,26 @@ export function ArticleSection() {
               </SelectContent>
             </Select>
           </div>
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 gap-x-5 gap-y-12 px-6 md:grid-cols-2 md:px-30">
+          {blogPosts.map((post) => (
+            <BlogCard
+              key={post.id}
+              image={post.image}
+              category={post.category}
+              title={post.title}
+              description={post.description}
+              author={post.author}
+              date={post.date}
+            />
+          ))}
+        </div>
+
+        <div className="mt-12 text-center">
+          <button type="button" className="font-medium text-stone-800 underline hover:text-stone-500">
+            View more
+          </button>
         </div>
       </section>
     </main>
