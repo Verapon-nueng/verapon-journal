@@ -1,4 +1,5 @@
 import { Search } from 'lucide-react'
+import { useState } from 'react'
 import { BlogCard } from '@/components/BlogCard'
 import { Input } from '@/components/ui/input'
 import {
@@ -13,7 +14,7 @@ import { blogPosts } from '@/data/blogPosts'
 const categories = ['Highlight', 'Cat', 'Inspiration', 'General']
 
 export function ArticleSection() {
-  const activeCategory = 'Highlight'
+  const [activeCategory, setActiveCategory] = useState('Highlight')
 
   return (
     <main className="flex-1">
@@ -29,7 +30,9 @@ export function ArticleSection() {
                 key={category}
                 type="button"
                 aria-pressed={category === activeCategory}
-                className="rounded-lg px-5 py-3 text-sm font-medium text-stone-500 hover:bg-stone-200 aria-pressed:bg-[#dad6d1] aria-pressed:text-stone-700"
+                disabled={category === activeCategory}
+                onClick={() => setActiveCategory(category)}
+                className="rounded-lg px-5 py-3 text-sm font-medium text-stone-500 transition-colors hover:enabled:bg-stone-50 disabled:bg-[#dad6d1] disabled:text-stone-700"
               >
                 {category}
               </button>
@@ -50,7 +53,7 @@ export function ArticleSection() {
             <label htmlFor="category" className="font-medium text-stone-500">
               Category
             </label>
-            <Select defaultValue={activeCategory}>
+            <Select value={activeCategory} onValueChange={setActiveCategory}>
               <SelectTrigger
                 id="category"
                 className="mt-1 w-full bg-white px-4 text-base text-stone-500 data-[size=default]:h-12"
