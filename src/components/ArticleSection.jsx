@@ -1,5 +1,6 @@
 import { Search } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import axios from 'axios'
 import { BlogCard } from '@/components/BlogCard'
 import { Input } from '@/components/ui/input'
 import {
@@ -9,12 +10,33 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { blogPosts } from '@/data/blogPosts'
+import { formatDate } from '@/utils/formatDate'
 
 const categories = ['Highlight', 'Cat', 'Inspiration', 'Game', 'General']
 
 export function ArticleSection() {
   const [activeCategory, setActiveCategory] = useState('Highlight')
+  const [posts, setPosts] = useState([])
+
+  const fetchPosts = async () => {
+    try {
+      const category = activeCategory === 'Highlight' ? '' : activeCategory
+      const response = await axios.get(
+        'https://blog-post-project-api.vercel.app/posts',
+        {
+          params: { category: category },
+        },
+      )
+
+      setPosts(response.data.posts)
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
+  useEffect(() => {
+    fetchPosts()
+  }, [activeCategory])
 
   return (
     <main className="flex-1">
@@ -62,7 +84,11 @@ export function ArticleSection() {
               </SelectTrigger>
               <SelectContent position="popper">
                 {categories.map((category) => (
-                  <SelectItem key={category} value={category} className="py-2 pl-3 text-base">
+                  <SelectItem
+                    key={category}
+                    value={category}
+                    className="py-2 pl-3 text-base"
+                  >
                     {category}
                   </SelectItem>
                 ))}
@@ -72,7 +98,7 @@ export function ArticleSection() {
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-x-5 gap-y-12 px-6 md:grid-cols-2 md:px-30">
-          {blogPosts.map((post) => (
+          {posts.map((post) => (
             <BlogCard
               key={post.id}
               image={post.image}
@@ -80,13 +106,16 @@ export function ArticleSection() {
               title={post.title}
               description={post.description}
               author={post.author}
-              date={post.date}
+              date={formatDate(post.date)}
             />
           ))}
         </div>
 
         <div className="mt-12 text-center">
-          <button type="button" className="font-medium text-stone-50 underline hover:text-emerald-300">
+          <button
+            type="button"
+            className="font-medium text-stone-50 underline hover:text-emerald-300"
+          >
             View more
           </button>
         </div>
