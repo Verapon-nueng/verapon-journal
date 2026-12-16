@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/select'
 import { blogPosts } from '@/data/blogPosts'
 
-const categories = ['Highlight', 'Cat', 'Inspiration', 'General']
+const categories = ['Highlight', 'Cat', 'Inspiration', 'Game', 'General']
 
 export function ArticleSection() {
   const [activeCategory, setActiveCategory] = useState('Highlight')
