@@ -17,26 +17,46 @@ const categories = ['Highlight', 'Cat', 'Inspiration', 'Game', 'General']
 export function ArticleSection() {
   const [activeCategory, setActiveCategory] = useState('Highlight')
   const [posts, setPosts] = useState([])
+  const [page, setPage] = useState(1)
+  const [hasMore, setHasMore] = useState(true)
+  const [isLoading, setIsLoading] = useState(false)
 
   const fetchPosts = async () => {
+    setIsLoading(true)
     try {
       const category = activeCategory === 'Highlight' ? '' : activeCategory
       const response = await axios.get(
         'https://blog-post-project-api.vercel.app/posts',
         {
-          params: { category: category },
+          params: { category: category, page: page, limit: 6 },
         },
       )
 
-      setPosts(response.data.posts)
+      setPosts((prevPosts) =>
+        page === 1 ? response.data.posts : [...prevPosts, ...response.data.posts],
+      )
+      setHasMore(response.data.currentPage < response.data.totalPages)
     } catch (error) {
       console.error(error)
+    } finally {
+      setIsLoading(false)
     }
   }
 
   useEffect(() => {
     fetchPosts()
-  }, [activeCategory])
+  }, [activeCategory, page])
+
+  const handleLoadMore = () => {
+    setPage((prevPage) => prevPage + 1)
+  }
+
+  const handleCategoryChange = (newCategory) => {
+    setActiveCategory(newCategory)
+    setPage(1)
+    setPosts([])
+    setHasMore(true)
+  }
 
   return (
     <main className="flex-1">
@@ -53,7 +73,7 @@ export function ArticleSection() {
                 type="button"
                 aria-pressed={category === activeCategory}
                 disabled={category === activeCategory}
-                onClick={() => setActiveCategory(category)}
+                onClick={() => handleCategoryChange(category)}
                 className="rounded-lg px-5 py-3 text-sm font-medium text-stone-400 transition-colors hover:enabled:bg-white/10 hover:enabled:text-stone-100 disabled:bg-emerald-400/15 disabled:text-emerald-300"
               >
                 {category}
@@ -75,7 +95,7 @@ export function ArticleSection() {
             <label htmlFor="category" className="font-medium text-stone-400">
               Category
             </label>
-            <Select value={activeCategory} onValueChange={setActiveCategory}>
+            <Select value={activeCategory} onValueChange={handleCategoryChange}>
               <SelectTrigger
                 id="category"
                 className="mt-1 w-full bg-black/30 px-4 text-base text-stone-200 data-[size=default]:h-12"
@@ -111,14 +131,20 @@ export function ArticleSection() {
           ))}
         </div>
 
-        <div className="mt-12 text-center">
-          <button
-            type="button"
-            className="font-medium text-stone-50 underline hover:text-emerald-300"
-          >
-            View more
-          </button>
-        </div>
+        {isLoading && (
+          <p className="mt-12 text-center text-stone-400">Loading...</p>
+        )}
+        {hasMore && !isLoading && (
+          <div className="mt-12 text-center">
+            <button
+              type="button"
+              onClick={handleLoadMore}
+              className="font-medium text-stone-50 underline hover:text-emerald-300"
+            >
+              View more
+            </button>
+          </div>
+        )}
       </section>
     </main>
   )
