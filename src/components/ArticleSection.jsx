@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/select'
 import { formatDate } from '@/utils/formatDate'
 
-const categories = ['Highlight', 'Cat', 'Inspiration', 'Game', 'General']
+const categories = ['Highlight', 'Cat', 'Inspiration', 'General']
 
 export function ArticleSection() {
   const [activeCategory, setActiveCategory] = useState('Highlight')
