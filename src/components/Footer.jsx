@@ -8,9 +8,9 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer className="flex flex-col items-center justify-between gap-6 bg-[#efeeeb] px-6 py-10 md:flex-row md:px-30 md:py-15">
+    <footer className="flex flex-col items-center justify-between gap-6 border-t border-white/10 bg-black/60 px-6 backdrop-blur-md py-10 md:flex-row md:px-30 md:py-15">
       <div className="flex items-center gap-6">
-        <p className="font-medium text-stone-600">Get in touch</p>
+        <p className="font-medium text-stone-300">Get in touch</p>
         <div className="flex gap-4">
           {socialLinks.map(({ name, href, Icon }) => (
             <a
@@ -19,7 +19,7 @@ export function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label={name}
-              className="flex size-6 items-center justify-center rounded-full bg-stone-700 text-white hover:bg-stone-500"
+              className="flex size-6 items-center justify-center rounded-full bg-stone-200 text-stone-900 transition-colors hover:bg-emerald-400"
             >
               <Icon className="size-3.5" />
             </a>
@@ -27,7 +27,7 @@ export function Footer() {
         </div>
       </div>
 
-      <a href="/" className="font-medium text-stone-800 underline hover:text-stone-500">
+      <a href="/" className="font-medium text-stone-50 underline hover:text-emerald-300">
         Home page
       </a>
     </footer>
