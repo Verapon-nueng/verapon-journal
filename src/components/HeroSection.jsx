@@ -23,7 +23,7 @@ export function HeroSection() {
 
       <div className="lg:flex-1">
         <p className="text-xs text-stone-400">-Author</p>
-        <h2 className="mt-1 text-2xl font-semibold text-stone-50">Thompson P.</h2>
+        <h2 className="mt-1 text-2xl font-semibold text-stone-50">Verapon K.</h2>
         <p className="mt-3 text-stone-300">
           I am a pet enthusiast and freelance writer who specializes in animal
           behavior and care. With a deep love for cats, I enjoy sharing insights
